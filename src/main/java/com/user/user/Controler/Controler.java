@@ -1,14 +1,10 @@
 package com.user.user.Controler;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import com.user.user.Entity.Emp;
 import com.user.user.Service.Service;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.Optional;
 
@@ -43,5 +39,16 @@ public class Controler {
 public Optional<Emp> getMethodName(@RequestParam int param) {
     return employeeService.getEmpById(param);
 }
+@PutMapping("/updateEmp")
+    public String updateEmp(@RequestParam int id,@RequestBody Emp emp)
+{System.out.println(emp.getEmail());
 
+    if(employeeService.updateEmp(id,emp))
+    {
+        return "Updated Successfully";
+    }
+    else{
+        return "User not Exist";
+    }
+}
 }

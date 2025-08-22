@@ -51,9 +51,16 @@ Repo repo;
     }
 
     @Override
-    public boolean updateEmp(Emp emp) {
+    public boolean updateEmp(int id,Emp emp) {
         // Implementation for updating employee
-        return false; // Placeholder return value
+        try {
+            int c= repo.updateEmployeeById(id,emp.getEmail(),emp.getName(),emp.getPassword(),emp.getPhone());
+            return c > 0;
+        } catch (Exception e) {
+       //     System.out.println(new RuntimeException(e));
+            throw new RuntimeException(e);
+        }
+      // Placeholder return value
     }
 
     @Override
